@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071423" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <title>PSL 12 | Season Hub</title>
+  <link rel="stylesheet" href="season-hub.css?v=4" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="#top" aria-label="PSL 12 home">PSL <span>12</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+      <nav class="site-menu" id="site-menu" hidden aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#teams">Teams</a>
+        <a href="#squads">Squad watch</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#points-table">Points table</a>
+        <a href="#tickets">Tickets</a>
+        <a href="#updates">Updates</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="page-shell">
+    <section class="hero section-block">
+      <div class="hero-art">
+        <img src="assets/psl-12-logo.png" alt="HBL PSL 12 Pakistan Super League 2027 logo" />
+      </div>
+      <p class="eyebrow">Independent season hub <span>•</span> 2027</p>
+      <h1>The road to <span>PSL 12.</span></h1>
+      <p class="lead">Eight franchises. One season. Your home for key dates, team profiles, match updates and the live viewing destination when an authorised broadcaster is announced.</p>
+      <div class="hero-actions">
+        <a class="button button-lime" href="#schedule">Match schedule <span>↓</span></a>
+        <a class="button button-outline" href="#points-table">Points table</a>
+      </div>
+      <div class="hero-summary">
+        <article>
+          <p class="eyebrow">Next major event</p>
+          <h2>First match</h2>
+          <p>30 Dec 2026, 7:00 PM PKT</p>
+        </article>
+        <article>
+          <p class="eyebrow">Countdown</p>
+          <h2 data-countdown-title="first">—</h2>
+          <p>Until the first match</p>
+        </article>
+        <article>
+          <p class="eyebrow">Season hub</p>
+          <h2>8 franchises</h2>
+          <p>Team profiles and season information</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block" id="overview">
+      <div class="section-heading">
+        <p class="eyebrow">Season at a glance</p>
+        <h2>PSL 12 overview</h2>
+        <p>A live countdown to the upcoming milestones.</p>
+      </div>
+      <span class="season-pill">2027 edition</span>
+      <div class="overview-grid">
+        <article class="overview-card"><strong>8</strong><span>Franchises</span></article>
+        <article class="overview-card"><strong>44</strong><span>Matches</span></article>
+        <article class="overview-card"><strong>30 Dec</strong><span>First match · 7:00 PM</span></article>
+        <article class="overview-card"><strong>12 Feb</strong><span>Final · 7:00 PM</span></article>
+      </div>
+      <div class="countdown-grid">
+        <article class="countdown-card">
+          <p class="eyebrow">Countdown</p><h3>First match</h3>
+          <div class="timer" data-countdown="first"></div>
+        </article>
+        <article class="countdown-card">
+          <p class="eyebrow">Countdown</p><h3>Playoffs begin</h3>
+          <div class="timer" data-countdown="playoffs"></div>
+        </article>
+        <article class="countdown-card">
+          <p class="eyebrow">Countdown</p><h3>The final</h3>
+          <div class="timer" data-countdown="final"></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section-block" id="teams">
+      <div class="section-heading">
+        <p class="eyebrow">Eight franchises <span>•</span> One trophy</p>
+        <h2>Meet the teams</h2>
+        <p>Select a franchise logo to open its profile.</p>
+      </div>
+      <div class="team-grid" id="team-grid"></div>
+    </section>
+
+    <section class="section-block" id="squads">
+      <div class="section-heading">
+        <p class="eyebrow">Squad watch</p>
+        <h2>Team squads</h2>
+        <p>Direct signings day: 25 December 2026.</p>
+      </div>
+      <span class="season-pill">25 December</span>
+      <div class="notice-card">
+        <strong>Direct signings day · 25 December 2026</strong>
+        <p>Each team's players appear below once confirmed. Rumours are not published as facts.</p>
+      </div>
+      <div class="squad-grid" id="squad-grid"></div>
+    </section>
+
+    <section class="section-block" id="schedule">
+      <div class="section-heading">
+        <p class="eyebrow">30 December 2026 — 12 February 2027</p>
+        <h2>Match schedule</h2>
+        <p>44 matches. All times are Pakistan time (PKT).</p>
+      </div>
+      <span class="season-pill">Fan-made schedule</span>
+      <div class="notice-card">
+        <strong>This is a fan-made schedule, not the official PSL fixture list.</strong>
+        <p>The match order, venues and start times below are illustrative. This schedule has no double-headers: at most one match is listed per date.</p>
+      </div>
+      <div class="schedule-controls">
+        <div class="filter-group" role="group" aria-label="Filter schedule by stage">
+          <button type="button" class="filter-button active" data-stage="all" aria-pressed="true">All matches</button>
+          <button type="button" class="filter-button" data-stage="league" aria-pressed="false">League</button>
+          <button type="button" class="filter-button" data-stage="playoffs" aria-pressed="false">Playoffs</button>
+        </div>
+        <label class="team-filter">Team
+          <select id="team-filter">
+            <option value="all">All teams</option>
+          </select>
+        </label>
+      </div>
+      <p class="schedule-count" id="schedule-count" aria-live="polite"></p>
+      <div class="schedule-list" id="schedule-list"></div>
+      <section class="playoffs" id="playoff-bracket">
+        <div class="section-heading">
+          <p class="eyebrow">Playoffs</p>
+          <h2>Road to the final</h2>
+        </div>
+        <div class="playoff-grid">
+          <article class="playoff-card"><h3>Qualifier</h3><b>Tue, 9 Feb, 7:00 PM</b><p>1st in table <span>vs</span> 2nd in table</p><small>Match 41 · SHAFI INTERNATIONAL CRICKET STADIUM</small></article>
+          <article class="playoff-card"><h3>Eliminator 1</h3><b>Wed, 10 Feb, 7:00 PM</b><p>3rd in table <span>vs</span> 4th in table</p><small>Match 42 · SHAFI INTERNATIONAL CRICKET STADIUM</small></article>
+          <article class="playoff-card"><h3>Eliminator 2</h3><b>Thu, 11 Feb, 7:00 PM</b><p>Loser of Qualifier <span>vs</span> Winner of Eliminator 1</p><small>Match 43 · SHAFI INTERNATIONAL CRICKET STADIUM</small></article>
+          <article class="playoff-card final-card"><h3>Final</h3><b>Fri, 12 Feb, 7:00 PM</b><p>Winner of Qualifier <span>vs</span> Winner of Eliminator 2</p><small>Match 44 · SHAFI INTERNATIONAL CRICKET STADIUM</small></article>
+        </div>
+      </section>
+    </section>
+
+    <section class="section-block" id="points-table">
+      <div class="section-heading">
+        <p class="eyebrow">The race for the playoffs</p>
+        <h2>Points table</h2>
+        <p>Updates from the league results on this site. Win 2 points, tie or no result 1.</p>
+      </div>
+      <span class="season-pill">Not started</span>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pos</th><th>Team</th><th>P</th><th>W</th><th>L</th><th>T/NR</th><th>Pts</th><th>NRR</th></tr></thead>
+          <tbody id="points-body"></tbody>
+        </table>
+      </div>
+      <p class="fine-print">Points are for this fan-made schedule only. The official PSL table may differ.</p>
+    </section>
+
+    <section class="section-block" id="milestones">
+      <div class="section-heading">
+        <p class="eyebrow">Road to the first ball</p>
+        <h2>Key dates &amp; milestones</h2>
+        <p>Countdowns use Pakistan Standard Time (PKT).</p>
+      </div>
+      <div class="milestone-list">
+        <article><time datetime="2026-12-25">25 Dec<br>2026</time><div><strong>Direct signings day</strong><p>Player signing announcements. Squad details appear above once confirmed.</p></div></article>
+        <article><time datetime="2026-12-27">27 Dec<br>2026</time><div><strong>Player auction</strong><p>Player auction planned. Check official announcements for final details.</p></div></article>
+        <article><time datetime="2026-12-30">30 Dec<br>2026</time><div><strong>First match</strong><p>Lahore Qalandars vs Hyderabad Kingsmen at SHAFI INTERNATIONAL CRICKET STADIUM.</p></div></article>
+        <article><time datetime="2027-02-09">09 Feb<br>2027</time><div><strong>Playoffs begin</strong><p>The top four teams qualify for the playoff stage.</p></div></article>
+        <article><time datetime="2027-02-12">12 Feb<br>2027</time><div><strong>The final</strong><p>SHAFI INTERNATIONAL CRICKET STADIUM.</p></div></article>
+      </div>
+    </section>
+
+    <section class="section-block live-card" id="watch-live">
+      <p class="eyebrow">Official viewing destination</p>
+      <h2>Watch live</h2>
+      <p>A safe route to authorised live coverage.</p>
+      <span class="season-pill status-pending">Stream link pending</span>
+      <div class="live-panel">
+        <p class="eyebrow">Live match coverage</p>
+        <h3>Don't miss the action.</h3>
+        <p>The Watch Live button will take visitors to an authorised broadcaster or official streaming partner once the PSL 12 rights-holder and viewing link are announced. This website does not host or rebroadcast match footage.</p>
+        <button class="button button-lime" type="button" disabled>▶ Watch live — link not announced</button>
+        <div class="broadcast-status">
+          <p class="eyebrow">Broadcast status</p>
+          <strong>Awaiting official announcement</strong>
+          <p>No streaming provider has been confirmed in this website configuration. The button will activate when an authorised HTTPS link is added.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="tickets">
+      <div class="section-heading">
+        <p class="eyebrow">Your ticket gallery</p>
+        <h2>Tickets</h2>
+        <p>Choose a ticket image from your device to show it here.</p>
+      </div>
+      <div class="ticket-panel">
+        <div class="ticket-image-frame" id="ticket-image-frame" hidden>
+          <img id="ticket-image" alt="Your uploaded PSL ticket" />
+        </div>
+        <div class="ticket-empty" id="ticket-empty">
+          <span aria-hidden="true">＋</span>
+          <strong>No ticket image added yet</strong>
+          <p>Upload a JPG, PNG, or WebP image up to 8 MB.</p>
+        </div>
+        <div class="ticket-controls">
+          <label class="button button-lime ticket-upload-button" for="ticket-image-input">Choose ticket image</label>
+          <input id="ticket-image-input" type="file" accept="image/jpeg,image/png,image/webp" />
+          <button class="button button-outline" id="remove-ticket-image" type="button" hidden>Remove image</button>
+        </div>
+        <p class="ticket-file-name" id="ticket-file-name"></p>
+        <p class="ticket-message" id="ticket-message" role="status" aria-live="polite">Ticket image stays saved in this browser on this device.</p>
+      </div>
+    </section>
+
+    <section class="section-block" id="updates">
+      <div class="section-heading">
+        <p class="eyebrow">Stay in the loop</p>
+        <h2>Latest PSL 12 updates</h2>
+        <p>Only verified season information belongs here.</p>
+      </div>
+      <div class="updates-grid">
+        <article><p class="eyebrow">Schedule</p><h3>44-match schedule added</h3><p>This site's fan-made schedule runs from 30 December 2026 to the final on 12 February 2027.</p></article>
+        <article><p class="eyebrow">Squads</p><h3>Squad watch is open</h3><p>Direct signing announcements will be listed once confirmed by the franchises.</p></article>
+        <article><p class="eyebrow">Broadcast</p><h3>Live viewing link pending</h3><p>A Watch Live link will be added after an authorised broadcaster is announced.</p></article>
+      </div>
+    </section>
+
+    <section class="section-block" id="manage">
+      <div class="section-heading">
+        <p class="eyebrow">Your website <span>•</span> your updates</p>
+        <h2>Manage &amp; publish</h2>
+        <p>Edit your content from your phone or computer.</p>
+      </div>
+      <div class="manage-grid">
+        <article><strong>01 · Edit</strong><p>Change match results, playoff teams, dates, news, notices or an authorised Watch Live URL in the site's content.</p></article>
+        <article><strong>02 · Save</strong><p>Save your changes. Keep two-factor authentication enabled on your hosting account.</p></article>
+        <article><strong>03 · Publish</strong><p>Your hosting provider redeploys the updated site. Keep a backup before major changes.</p></article>
+      </div>
+      <p class="fine-print">For private admin access, use your hosting account with 2FA. Do not place passwords, API keys or private credentials in public website files.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><strong>PSL 12 · 2027</strong><p>This is an independent fan information website and is not affiliated with, endorsed by or operated by the Pakistan Cricket Board or any PSL franchise.</p></div>
+  </footer>
+
+  <dialog class="team-dialog" id="team-dialog" aria-labelledby="dialog-name">
+    <button type="button" class="dialog-close" aria-label="Close team profile">×</button>
+    <div class="dialog-logo"><img id="dialog-logo" src="assets/teams/transparent/islamabad-united.png" alt="" /></div>
+    <p class="eyebrow" id="dialog-city"></p>
+    <h2 id="dialog-name"></h2>
+    <p id="dialog-description"></p>
+    <div class="dialog-detail"><span>Squad watch</span><strong>To be announced</strong></div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
