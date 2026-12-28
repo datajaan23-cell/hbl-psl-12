@@ -237,6 +237,7 @@ h1, h2, h3, p { margin-top: 0; }
 .squad-card strong { display: block; min-height: 36px; font-size: 12px; line-height: 1.4; }
 .squad-card h3 { width: 100%; margin: 8px 0 0; padding-top: 9px; border-top: 1px solid var(--line); color: var(--lime); font-size: 14px; }
 .squad-card span { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; }
+.squad-player-list { width: 100%; margin: 6px 0 0; padding: 0; color: var(--muted); font-size: 11px; line-height: 1.7; list-style: none; }
 
 .schedule-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 18px 0 8px; }
 .filter-group { display: flex; flex-wrap: wrap; gap: 7px; }

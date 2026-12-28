@@ -11,14 +11,16 @@ const teams = [
     name: 'Karachi Kings',
     city: 'Karachi',
     logo: 'assets/teams/transparent/karachi-kings.png',
-    profile: 'The Karachi franchise. Squad announcements will be added when confirmed.'
+    profile: 'The Karachi franchise. Squad announcements will be added when confirmed.',
+    players: ['Glenn Phillips', 'Shimron Hetmyer', 'David Warner', 'Adam Zampa', 'Jonny Bairstow']
   },
   {
     id: 'lahore-qalandars',
     name: 'Lahore Qalandars',
     city: 'Lahore',
     logo: 'assets/teams/transparent/lahore-qalandars.png',
-    profile: 'The Lahore franchise. Squad announcements will be added when confirmed.'
+    profile: 'The Lahore franchise. Squad announcements will be added when confirmed.',
+    players: ['M. Amir', 'Adil Rashid', 'Virat Kohli', 'Sikandar Raza', 'Jason Roy']
   },
   {
     id: 'multan-sultans',
@@ -32,14 +34,16 @@ const teams = [
     name: 'Peshawar Zalmi',
     city: 'Peshawar',
     logo: 'assets/teams/transparent/peshawar-zalmi.png',
-    profile: 'The Peshawar franchise. Squad announcements will be added when confirmed.'
+    profile: 'The Peshawar franchise. Squad announcements will be added when confirmed.',
+    players: ['Mitchell Starc', 'Travis Head', 'Mitchell Marsh', 'David Miller', 'Moeen Ali']
   },
   {
     id: 'quetta-gladiators',
     name: 'Quetta Gladiators',
     city: 'Quetta',
     logo: 'assets/teams/transparent/quetta-gladiators.png',
-    profile: 'The Quetta franchise. Squad announcements will be added when confirmed.'
+    profile: 'The Quetta franchise. Squad announcements will be added when confirmed.',
+    players: ['Pat Cummins', 'Josh Hazlewood', 'Ben Stokes', 'Emilio Gay', 'Colin Munro']
   },
   {
     id: 'hyderabad-kingsmen',
@@ -77,7 +81,9 @@ squadGrid.innerHTML = teams.map(team => `
     <img class="squad-logo" src="${team.logo}" alt="${team.name} logo" />
     <strong>${team.name}</strong>
     <h3>Squad</h3>
-    <span>To be announced</span>
+    ${team.players
+      ? `<ul class="squad-player-list">${team.players.map(player => `<li>${player}</li>`).join('')}</ul>`
+      : '<span>To be announced</span>'}
   </article>
 `).join('');
 
