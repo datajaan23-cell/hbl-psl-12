@@ -317,9 +317,9 @@ getSavedTicket().then(record => {
 });
 
 const eventDates = {
-  first: new Date('2026-12-30T19:00:00+05:00'),
-  playoffs: new Date('2027-02-09T19:00:00+05:00'),
-  final: new Date('2027-02-12T19:00:00+05:00')
+  first: new Date('2027-01-01T00:00:00+05:00'),
+  playoffs: new Date('2027-02-12T00:00:00+05:00'),
+  final: new Date('2027-02-15T00:00:00+05:00')
 };
 const timeUnits = [
   ['days', 86400000],
@@ -382,26 +382,24 @@ function makeLeagueFixtures() {
 
   const pairings = [...openingMatches];
   for (const pair of roundRobin) {
-    if (pairings.length === 40) break;
+    if (pairings.length === 42) break;
     pairings.push(pair);
   }
-  for (let index = 0; pairings.length < 40; index += 1) {
+  for (let index = 0; pairings.length < 42; index += 1) {
     const [home, away] = roundRobin[index % roundRobin.length];
     pairings.push(index % 2 === 0 ? [away, home] : [home, away]);
   }
 
-  const offsetForMatch = index => index;
   const venue = 'SHAFI INTERNATIONAL CRICKET STADIUM';
 
   return pairings.map(([home, away], index) => {
-    const date = new Date(Date.UTC(2026, 11, 30 + offsetForMatch(index)));
+    const date = new Date(Date.UTC(2027, 0, 1 + index));
     return {
       number: index + 1,
       dateKey: date.toISOString().slice(0, 10),
       date,
       home,
       away,
-      time: index === 0 || index === 1 || index % 2 === 1 ? '7:00 PM' : '2:30 PM',
       venue
     };
   });
@@ -409,10 +407,10 @@ function makeLeagueFixtures() {
 
 const leagueFixtures = makeLeagueFixtures();
 const playoffMatches = [
-  { number: 41, date: 'Tue, 9 Feb', time: '7:00 PM', title: 'Qualifier', teams: '1st in table vs 2nd in table', venue: 'SHAFI INTERNATIONAL CRICKET STADIUM' },
-  { number: 42, date: 'Wed, 10 Feb', time: '7:00 PM', title: 'Eliminator 1', teams: '3rd in table vs 4th in table', venue: 'SHAFI INTERNATIONAL CRICKET STADIUM' },
-  { number: 43, date: 'Thu, 11 Feb', time: '7:00 PM', title: 'Eliminator 2', teams: 'Loser of Qualifier vs Winner of Eliminator 1', venue: 'SHAFI INTERNATIONAL CRICKET STADIUM' },
-  { number: 44, date: 'Fri, 12 Feb', time: '7:00 PM', title: 'Final', teams: 'Winner of Qualifier vs Winner of Eliminator 2', venue: 'SHAFI INTERNATIONAL CRICKET STADIUM' }
+  { number: 43, date: 'Fri, 12 Feb', title: 'Qualifier', teams: '1st in table vs 2nd in table', venue: 'SHAFI INTERNATIONAL CRICKET STADIUM' },
+  { number: 44, date: 'Sat, 13 Feb', title: 'Eliminator 1', teams: '3rd in table vs 4th in table', venue: 'SHAFI INTERNATIONAL CRICKET STADIUM' },
+  { number: 45, date: 'Sun, 14 Feb', title: 'Eliminator 2', teams: 'Loser of Qualifier vs Winner of Eliminator 1', venue: 'SHAFI INTERNATIONAL CRICKET STADIUM' },
+  { number: 46, date: 'Mon, 15 Feb', title: 'Final', teams: 'Winner of Qualifier vs Winner of Eliminator 2', venue: 'SHAFI INTERNATIONAL CRICKET STADIUM' }
 ];
 
 function formatDay(date) {
@@ -428,7 +426,6 @@ function renderFixture(fixture) {
   const away = teamById.get(fixture.away);
   return `
     <article class="fixture ${fixture.number === 1 ? 'is-next' : ''}">
-      <strong class="fixture-time">${fixture.time}</strong>
       <div>
         <div class="fixture-teams">
           <div class="fixture-team"><img src="${home.logo}" alt="" /><span>${home.name}</span></div>
