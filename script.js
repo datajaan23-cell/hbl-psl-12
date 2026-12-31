@@ -4,7 +4,8 @@ const teams = [
     name: 'Islamabad United',
     city: 'Islamabad',
     logo: 'assets/teams/transparent/islamabad-united.png',
-    profile: 'The capital city franchise. Squad announcements will be added when confirmed.'
+    profile: 'The capital city franchise. Squad announcements will be added when confirmed.',
+    players: ['Kieron Pollard', 'M. Nabi', 'Glenn Maxwell', 'Marnus Labuschagne', 'Alex Hales']
   },
   {
     id: 'karachi-kings',
@@ -27,7 +28,8 @@ const teams = [
     name: 'Multan Sultans',
     city: 'Multan',
     logo: 'assets/teams/transparent/multan-sultans.png',
-    profile: 'The Multan franchise. Squad announcements will be added when confirmed.'
+    profile: 'The Multan franchise. Squad announcements will be added when confirmed.',
+    players: ['Jofra Archer', 'Steve Smith', 'Lockie Ferguson', 'Trent Boult', 'Rashid Khan']
   },
   {
     id: 'peshawar-zalmi',
@@ -50,14 +52,16 @@ const teams = [
     name: 'Hyderabad Kingsmen',
     city: 'Hyderabad',
     logo: 'assets/teams/transparent/hyderabad-kingsmen.png',
-    profile: 'The Hyderabad franchise. Squad announcements will be added when confirmed.'
+    profile: 'The Hyderabad franchise. Squad announcements will be added when confirmed.',
+    players: ['Kusal Mendis', 'Rahmanullah Gurbaz', 'Martin Guptill', 'Kamindu Mendis', 'Kane Williamson']
   },
   {
     id: 'rawalpindi-pindiz',
     name: 'Rawalpindi Pindiz',
     city: 'Rawalpindi',
     logo: 'assets/teams/transparent/pindiz.png',
-    profile: 'The Rawalpindi franchise. Squad announcements will be added when confirmed.'
+    profile: 'The Rawalpindi franchise. Squad announcements will be added when confirmed.',
+    players: ['Matt Henry', 'Tabraiz Shamsi', 'Marco Jansen', 'Liam Livingstone', 'Nahid Rana']
   }
 ];
 
