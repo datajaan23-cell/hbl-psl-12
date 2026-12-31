@@ -138,23 +138,7 @@ const teams = [
     city: 'Rawalpindi',
     logo: 'assets/teams/transparent/pindiz.png',
     profile: 'The Rawalpindi franchise. Squad announcements will be added when confirmed.',
-    players: [
-      'M. Rizwan',
-      'Sam Billings',
-      'Jake Fraser-McGurk',
-      'Yasir Khan',
-      'Kamran Ghulam',
-      'Shazaib Khan',
-      'Fawad Ali',
-      'Asif Afridi',
-      'Dian Forrester',
-      'Laurie Evans',
-      'Matt Henry',
-      'Tabraiz Shamsi',
-      'Marco Jansen',
-      'Liam Livingstone',
-      'Nahid Rana'
-    ]
+    players: []
   }
 ];
 
