@@ -208,6 +208,19 @@ h1, h2, h3, p { margin-top: 0; }
 .timer-unit { min-width: 0; padding: 9px 3px 7px; border-radius: 9px; background: rgba(5, 17, 30, .58); text-align: center; }
 .timer-unit strong { display: block; font-size: 20px; line-height: 1.1; }
 .timer-unit span { display: block; margin-top: 4px; color: #9baabc; font-size: 8px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; }
+.timer-status {
+  grid-column: 1 / -1;
+  min-height: 58px;
+  border-radius: 9px;
+  background: rgba(215, 255, 50, .08);
+  color: var(--lime);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
 
 .team-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .team-card {

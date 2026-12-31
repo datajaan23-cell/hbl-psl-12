@@ -339,15 +339,23 @@ function getTimeParts(target) {
 
 function renderCountdowns() {
   document.querySelectorAll('[data-countdown]').forEach(timer => {
-    const parts = getTimeParts(eventDates[timer.dataset.countdown]);
+    const target = eventDates[timer.dataset.countdown];
+    const remaining = target.getTime() - Date.now();
+    if (remaining <= 0) {
+      timer.innerHTML = '<div class="timer-status">Event has started</div>';
+      return;
+    }
+    const parts = getTimeParts(target);
     timer.innerHTML = timeUnits.map(([label], index) => `
       <div class="timer-unit"><strong>${String(parts[index]).padStart(2, '0')}</strong><span>${label}</span></div>
     `).join('');
   });
 
   const first = getTimeParts(eventDates.first);
-  document.querySelector('[data-countdown-title="first"]').textContent =
-    `${first[0]}d ${first[1]}h ${first[2]}m`;
+  const heroCountdown = document.querySelector('[data-countdown-title="first"]');
+  heroCountdown.textContent = eventDates.first.getTime() <= Date.now()
+    ? 'Match started'
+    : `${first[0]}d ${first[1]}h ${first[2]}m`;
 }
 
 renderCountdowns();
