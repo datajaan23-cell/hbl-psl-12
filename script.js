@@ -151,6 +151,18 @@ const teams = [
       'Marco Jansen',
       'Liam Livingstone',
       'Nahid Rana'
+    ],
+    directSigned: [
+      'M. Rizwan',
+      'Sam Billings',
+      'Jake Fraser-McGurk',
+      'Yasir Khan',
+      'Kamran Ghulam',
+      'Shazaib Khan',
+      'Fawad Ali',
+      'Asif Afridi',
+      'Dian Forrester',
+      'Laurie Evans'
     ]
   }
 ];
