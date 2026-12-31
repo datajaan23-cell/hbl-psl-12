@@ -61,7 +61,23 @@ const teams = [
     city: 'Rawalpindi',
     logo: 'assets/teams/transparent/pindiz.png',
     profile: 'The Rawalpindi franchise. Squad announcements will be added when confirmed.',
-    players: ['Matt Henry', 'Tabraiz Shamsi', 'Marco Jansen', 'Liam Livingstone', 'Nahid Rana']
+    players: [
+      'M. Rizwan',
+      'Sam Billings',
+      'Jake Fraser-McGurk',
+      'Yasir Khan',
+      'Kamran Ghulam',
+      'Shazaib Khan',
+      'Fawad Ali',
+      'Asif Afridi',
+      'Dian Forrester',
+      'Laurie Evans',
+      'Matt Henry',
+      'Tabraiz Shamsi',
+      'Marco Jansen',
+      'Liam Livingstone',
+      'Nahid Rana'
+    ]
   }
 ];
 
@@ -73,11 +89,15 @@ const dialog = document.getElementById('team-dialog');
 const teamFilter = document.getElementById('team-filter');
 
 teamGrid.innerHTML = teams.map(team => `
-  <button class="team-card" type="button" data-team="${team.id}" aria-label="View ${team.name} profile">
-    <img src="${team.logo}" alt="" />
-    <span>${team.name}</span>
-    <small>${team.city}</small>
-  </button>
+  <article class="team-card">
+    <button class="team-card-profile" type="button" data-team="${team.id}" aria-label="View ${team.name} profile">
+      <img src="${team.logo}" alt="" />
+      <span>${team.name}</span>
+      <small>${team.city}</small>
+    </button>
+    <h3 class="team-card-squad-title">Squad · ${team.players.length}</h3>
+    <ul class="team-card-player-list">${team.players.map(player => `<li>${player}</li>`).join('')}</ul>
+  </article>
 `).join('');
 
 squadGrid.innerHTML = teams.map(team => `
