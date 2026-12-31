@@ -5,12 +5,8 @@ const teams = [
     city: 'Islamabad',
     logo: 'assets/teams/transparent/islamabad-united.png',
     profile: 'The capital city franchise. Squad announcements will be added when confirmed.',
-    players: [
-      'Kieron Pollard',
-      'M. Nabi',
-      'Glenn Maxwell',
-      'Marnus Labuschagne',
-      'Alex Hales',
+    players: ['Kieron Pollard', 'M. Nabi', 'Glenn Maxwell', 'Marnus Labuschagne', 'Alex Hales'],
+    directSigned: [
       'Naseem Shah',
       'Haris Rauf',
       'David Malan',
@@ -29,12 +25,8 @@ const teams = [
     city: 'Karachi',
     logo: 'assets/teams/transparent/karachi-kings.png',
     profile: 'The Karachi franchise. Squad announcements will be added when confirmed.',
-    players: [
-      'Glenn Phillips',
-      'Shimron Hetmyer',
-      'David Warner',
-      'Adam Zampa',
-      'Jonny Bairstow',
+    players: ['Glenn Phillips', 'Shimron Hetmyer', 'David Warner', 'Adam Zampa', 'Jonny Bairstow'],
+    directSigned: [
       'Dale Steyn',
       'Finn Allen',
       'Nissanka',
@@ -53,12 +45,8 @@ const teams = [
     city: 'Lahore',
     logo: 'assets/teams/transparent/lahore-qalandars.png',
     profile: 'The Lahore franchise. Squad announcements will be added when confirmed.',
-    players: [
-      'M. Amir',
-      'Adil Rashid',
-      'Virat Kohli',
-      'Sikandar Raza',
-      'Jason Roy',
+    players: ['M. Amir', 'Adil Rashid', 'Virat Kohli', 'Sikandar Raza', 'Jason Roy'],
+    directSigned: [
       'Fakhar Zaman',
       'Zaman Khan',
       'Abdullah Shafique',
@@ -77,12 +65,8 @@ const teams = [
     city: 'Multan',
     logo: 'assets/teams/transparent/multan-sultans.png',
     profile: 'The Multan franchise. Squad announcements will be added when confirmed.',
-    players: [
-      'Jofra Archer',
-      'Steve Smith',
-      'Lockie Ferguson',
-      'Trent Boult',
-      'Rashid Khan',
+    players: ['Jofra Archer', 'Steve Smith', 'Lockie Ferguson', 'Trent Boult', 'Rashid Khan'],
+    directSigned: [
       'Andre Russel',
       'Sahibzada Farhan',
       'Ihsanullah',
@@ -101,12 +85,8 @@ const teams = [
     city: 'Peshawar',
     logo: 'assets/teams/transparent/peshawar-zalmi.png',
     profile: 'The Peshawar franchise. Squad announcements will be added when confirmed.',
-    players: [
-      'Mitchell Starc',
-      'Travis Head',
-      'Mitchell Marsh',
-      'David Miller',
-      'Moeen Ali',
+    players: ['Mitchell Starc', 'Travis Head', 'Mitchell Marsh', 'David Miller', 'Moeen Ali'],
+    directSigned: [
       'Babar Azam',
       'Aaron Hardie',
       'Iftikhar Ahmed',
@@ -125,12 +105,8 @@ const teams = [
     city: 'Quetta',
     logo: 'assets/teams/transparent/quetta-gladiators.png',
     profile: 'The Quetta franchise. Squad announcements will be added when confirmed.',
-    players: [
-      'Pat Cummins',
-      'Josh Hazlewood',
-      'Ben Stokes',
-      'Emilio Gay',
-      'Colin Munro',
+    players: ['Pat Cummins', 'Josh Hazlewood', 'Ben Stokes', 'Emilio Gay', 'Colin Munro'],
+    directSigned: [
       'Abrar Ahmed',
       'Usman Tariq',
       'Sarfaraz Ahmed',
@@ -149,12 +125,8 @@ const teams = [
     city: 'Hyderabad',
     logo: 'assets/teams/transparent/hyderabad-kingsmen.png',
     profile: 'The Hyderabad franchise. Squad announcements will be added when confirmed.',
-    players: [
-      'Kusal Mendis',
-      'Rahmanullah Gurbaz',
-      'Martin Guptill',
-      'Kamindu Mendis',
-      'Kane Williamson',
+    players: ['Kusal Mendis', 'Rahmanullah Gurbaz', 'Martin Guptill', 'Kamindu Mendis', 'Kane Williamson'],
+    directSigned: [
       'Saim Ayub',
       'Maaz Sadaqat',
       'AB de Villiers',
@@ -197,8 +169,8 @@ teamGrid.innerHTML = teams.map(team => `
       <span>${team.name}</span>
       <small>${team.city}</small>
     </button>
-    <h3 class="team-card-squad-title">Squad · ${team.players.length}</h3>
-    <ul class="team-card-player-list">${team.players.map(player => `<li>${player}</li>`).join('')}</ul>
+    <h3 class="team-card-squad-title">Squad · ${(team.players.length + (team.directSigned?.length || 0))}</h3>
+    <ul class="team-card-player-list">${[...team.players, ...(team.directSigned || [])].map(player => `<li>${player}</li>`).join('')}</ul>
   </article>
 `).join('');
 
